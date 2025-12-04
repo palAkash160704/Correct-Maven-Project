@@ -1,0 +1,10 @@
+---
+- name: Deploy App
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Copy App to Tomcat
+      copy:
+        src: target/my-app-1.0-SNAPSHOT.jar
+        dest: /var/lib/tomcat10/webapps/myapp.jar
+        mode: 0777
